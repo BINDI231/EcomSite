@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body { font-family: Arial; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 6px; border: 1px solid #ccc; }
+</style>
+</head>
+<body>
+
+<h2>Invoice #{{ invoice.invoice_number }}</h2>
+<div style="margin-bottom: 20px;">
+    <h3>Customer Details:</h3>
+    <p><strong>Name:</strong> {{ invoice.customer_name }}</p>
+    <p><strong>Email:</strong> {{ invoice.customer_email }}</p>
+    <p><strong>Address:</strong><br> {{ invoice.customer_address }}</p>
+</div>
+
+
+<table>
+    <tr><th>Product</th><th>Qty</th><th>Price</th><th>Total</th></tr>
+
+    {% for item in invoice.items.all %}
+    <tr>
+        <td>{{ item.product_name }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>₹{{ item.price }}</td>
+        <td>₹{{ item.subtotal }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<p>Subtotal: ₹{{ invoice.subtotal }}</p>
+<p>GST: ₹{{ invoice.gst_amount }}</p>
+<h3>Total: ₹{{ invoice.total_amount }}</h3>
+
+</body>
+</html>

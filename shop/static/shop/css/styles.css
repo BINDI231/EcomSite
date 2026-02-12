@@ -1,0 +1,316 @@
+/* ========== GLOBAL ========== */
+/* ===== SCREEN LOCK FIX ===== */
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overscroll-behavior: none;
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f4f6;
+    color: #0f172a;
+    margin: 0;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 12px;
+}
+
+.site-header {
+    background: #fff;
+    padding: 12px;
+    border-bottom: 1px solid #e6e6e6;
+}
+
+nav a {
+    margin-right: 10px;
+    text-decoration: none;
+    color: #0f172a;
+}
+
+/* ========== NAVBAR BUTTONS ========== */
+.nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-btn {
+    padding: 8px 15px;
+    background: #0ea5a4;
+    color: white !important;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    border: none;
+}
+
+.nav-btn:hover {
+    background: #0c8d8d;
+    transform: scale(1.05);
+}
+
+.cart-box {
+    padding: 8px 14px;
+    background: #0ea5a4;
+    color: white !important;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.cart-box:hover {
+    background: #0c8d8d;
+    transform: scale(1.05);
+}
+
+/* ========== SEARCH FORM ========== */
+.searchform {
+    margin-left: auto;
+}
+
+/* ========== PRODUCT GRID ========== */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.card {
+    border-radius: 12px;
+    background: #fff;
+    padding: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: scale(1.03);
+}
+
+/* PRICE STYLES */
+.home-price { font-size: 18px; margin: 6px 0; }
+
+.old-price {
+    text-decoration: line-through;
+    color: #888;
+    margin-right: 10px;
+    font-size: 16px;
+}
+
+.new-price {
+    color: #0f172a;
+    font-weight: bold;
+}
+
+.promo-badge {
+    background: #ef4444;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 6px;
+    display: inline-block;
+    margin: 4px 0;
+    font-size: 14px;
+}
+
+.no-offer {
+    font-size: 12px;
+    color: #999;
+}
+
+/* ========== AUTO SLIDING CAROUSEL (HOME TOP 1/4 STRIP) ========== */
+.carousel-wrapper {
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+.carousel-track {
+    display: flex;
+    width: 200%;
+    animation: slideLeft 18s linear infinite;
+}
+
+.slide {
+    min-width: 25%;
+}
+
+.slide img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+@keyframes slideLeft {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* ========== GLOBAL SLIDING STRIP (SITE WIDE) ========== */
+.global-slider-wrapper {
+    width: 100%;
+    overflow: hidden;
+    background: #fff;
+    margin: 15px 0;
+    padding: 10px 0;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.global-slider-track {
+    display: flex;
+    gap: 20px;
+    animation: slideAll 35s linear infinite;
+}
+
+.global-slide img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+
+@keyframes slideAll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* ========== CATEGORY DROPDOWN LIST ========== */
+.category-list {
+    display: none;
+    flex-direction: column;
+    background: #ffffff;
+    padding: 10px 15px;
+    margin-top: 6px;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    width: 180px;
+    position: absolute;
+    z-index: 100;
+}
+
+.category-item {
+    padding: 8px 5px;
+    color: #333;
+    font-size: 16px;
+    border-bottom: 1px solid #eee;
+    text-decoration: none;
+}
+
+.category-item:last-child {
+    border-bottom: none;
+}
+
+.category-item:hover {
+    color: #0ea5a4;
+    font-weight: bold;
+}
+
+/* ========== CART PAGE ========== */
+.cart-container { background:#fff; padding:20px; border-radius:8px; }
+.cart-item { display:flex; gap:20px; padding:15px; border-bottom:1px solid #ddd; }
+.cart-img { width:120px; height:120px; object-fit:cover; border-radius:8px; }
+
+.price { font-size:18px; margin:5px 0; }
+.price .old { text-decoration:line-through; color:#999; margin-right:8px; }
+.subtotal { font-size:20px; font-weight:bold; }
+.btn-remove { background:#ef4444;color:white;padding:6px 10px;border-radius:6px;text-decoration:none; }
+
+/* ========== AUTH PAGES (LOGIN / REGISTER) ========== */
+.auth-container { display:flex; justify-content:center; margin-top:40px; }
+.auth-card { width:350px; background:white; padding:25px; border-radius:10px; box-shadow:0 3px 10px rgba(0,0,0,0.1); }
+.auth-input { width:100%; padding:10px; margin-bottom:14px; border:1px solid #ccc; border-radius:6px; }
+.btn-primary { background:#0ea5a4; color:white; padding:10px 18px; border-radius:6px; border:none; }
+.register-text { margin-top:10px; text-align:center; }
+.register-link { color:#0ea5a4; font-weight:bold; text-decoration:none; }
+
+/* ========== PAGINATION ========== */
+.pagination {
+    margin-top: 25px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.pagination a {
+    padding: 8px 12px;
+    background: #0ea5a4;
+    color: white !important;
+    border-radius: 6px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.pagination a:hover {
+    background: #0c8d8d;
+}
+
+.current-page {
+    padding: 8px 12px;
+    background: #ddd;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+/* FORCE FIXED SIZE FOR ALL PRODUCT IMAGES */
+.card img, 
+.grid .card img,
+.product-item img {
+    width: 100%;
+    height: 220px !important;
+    object-fit: cover !important;
+    border-radius: 10px !important;
+}
+
+/* Quantity Buttons */
+.qty-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 10px 0;
+}
+
+.qty-btn {
+    background: #0ea5a4;
+    color: white;
+    padding: 6px 12px;
+    font-size: 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.qty-btn:hover {
+    background: #0c8d8d;
+}
+
+.qty-number {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Saved money label */
+.saved {
+    font-size: 14px;
+    color: #0ea5a4;
+    font-weight: bold;
+    margin-top: 5px;
+}
+.offer-expired {
+    color: #c00;
+    font-weight: bold;
+}
+
+

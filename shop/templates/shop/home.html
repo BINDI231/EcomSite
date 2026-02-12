@@ -1,0 +1,249 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+
+<!-- ===== INLINE CSS (MY SHOP STYLE) ===== -->
+<style>
+/* PAGE TITLE */
+.shop-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+/* ================= PRODUCT NAME LINK ================= */
+.card h4 a {
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    background: linear-gradient(135deg, #4e2792, #0ea5a4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    transition: all 0.3s ease;
+}
+
+.card h4 a:hover {
+    letter-spacing: 2px;
+    text-shadow:
+        0 4px 12px rgba(78,39,146,0.35),
+        0 2px 6px rgba(14,165,164,0.25);
+}
+
+/* ================= ADD TO CART BUTTON ================= */
+.card .btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 22px;
+
+    font-size: 15px;
+    font-weight: 800;
+    color: #ffffff;
+    text-decoration: none;
+
+    background: linear-gradient(135deg, #4e2792, #0ea5a4);
+    border-radius: 12px;
+
+    box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+    transition: all 0.3s ease;
+}
+
+.card .btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 26px rgba(14,165,164,0.45);
+}
+
+
+.shop-title h2 {
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: 4px;
+
+    background: linear-gradient(135deg, #4e2792, #0ea5a4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow:
+        0 4px 12px rgba(78,39,146,0.35),
+        0 2px 6px rgba(14,165,164,0.25);
+}
+
+/* CATEGORY SECTION */
+.category-section {
+    margin-bottom: 45px;
+}
+
+/* CATEGORY HEADER */
+.category-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.category-header h3 {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    background: linear-gradient(135deg, #4e2792, #0ea5a4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* VIEW ALL BUTTON */
+.view-all {
+    padding: 8px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+
+    background: linear-gradient(135deg, #4e2792, #0ea5a4);
+    border-radius: 10px;
+    text-decoration: none;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+}
+
+.view-all:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 22px rgba(14,165,164,0.45);
+}
+
+/* CATEGORY DIVIDER */
+.category-divider {
+    margin-top: 40px;
+    border: none;
+    height: 3px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, transparent, #0ea5a4, #4e2792, transparent);
+}
+/* ================= DARK MODE – SHOP BY CATEGORIES ================= */
+
+/* Page background handled globally */
+
+/* SHOP TITLE */
+body.dark-mode .shop-title h2 {
+    text-shadow:
+        0 6px 18px rgba(14,165,164,0.6),
+        0 4px 14px rgba(78,39,146,0.5);
+}
+
+/* CATEGORY HEADER */
+body.dark-mode .category-header h3 {
+    text-shadow:
+        0 4px 12px rgba(14,165,164,0.45),
+        0 2px 8px rgba(78,39,146,0.4);
+}
+
+/* PRODUCT CARD */
+body.dark-mode .card {
+    background: #020617;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.8);
+}
+
+/* PRODUCT NAME LINK */
+body.dark-mode .card h4 a {
+    text-shadow:
+        0 4px 12px rgba(14,165,164,0.35),
+        0 2px 6px rgba(78,39,146,0.35);
+}
+
+/* PRICE FIX */
+body.dark-mode .home-price,
+body.dark-mode .new-price {
+    color: #ffffff !important;
+}
+
+/* OLD PRICE */
+body.dark-mode .old-price {
+    color: #cbd5e1 !important;
+}
+
+/* NO OFFER TEXT */
+body.dark-mode .no-offer {
+    color: #94a3b8;
+}
+
+/* PROMO BADGE */
+body.dark-mode .promo-badge {
+    background: #7f1d1d;
+    color: #fecaca;
+}
+
+/* ADD TO CART BUTTON */
+body.dark-mode .card .btn {
+    box-shadow: 0 8px 26px rgba(14,165,164,0.45);
+}
+
+/* VIEW ALL BUTTON */
+body.dark-mode .view-all {
+    box-shadow: 0 8px 24px rgba(14,165,164,0.45);
+}
+
+/* CATEGORY DIVIDER */
+body.dark-mode .category-divider {
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #38bdf8,
+        #22d3ee,
+        transparent
+    );
+}
+
+</style>
+
+<!-- ===== PAGE TITLE ===== -->
+<div class="shop-title">
+    <h2>SHOP BY CATEGORIES</h2>
+</div>
+
+{% for category, products in products_by_category.items %}
+    <div class="category-section">
+
+        <div class="category-header">
+            <h3>{{ category.name }}</h3>
+            <a class="view-all" href="{% url 'shop:category' category.slug %}">
+                View All
+            </a>
+        </div>
+
+        <div class="grid">
+            {% for p in products %}
+                <div class="card">
+
+                    <img src="{{ p.image.url }}" alt="{{ p.name }}">
+
+                    <h4>
+                        <a href="{% url 'shop:product' p.pk %}">
+                            {{ p.name }}
+                        </a>
+                    </h4>
+
+                    {% if p.promocode and p.promocode.is_valid_now %}
+                        <p class="promo-badge">{{ p.promocode.discount_percent }}% OFF</p>
+                        <p class="home-price">
+                            <span class="old-price">₹{{ p.price }}</span>
+                            <span class="new-price">₹{{ p.promo_price }}</span>
+                        </p>
+                    {% else %}
+                        <p class="home-price">
+                            <span class="new-price">₹{{ p.price }}</span>
+                        </p>
+                        <p class="no-offer">No offer available</p>
+                    {% endif %}
+
+                    <a class="btn" href="{% url 'shop:add_to_cart' p.pk %}">
+                        Add to Cart
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+
+        <hr class="category-divider">
+
+    </div>
+{% endfor %}
+
+{% endblock %}

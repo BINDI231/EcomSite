@@ -1,0 +1,280 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+
+<style>
+/* ================= PAGE TITLE ================= */
+.page-title {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    background: linear-gradient(135deg, #4e2792, #0ea5a4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ================= CART CONTAINER ================= */
+.cart-container {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+.cart-item {
+    display: flex;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.cart-img {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.qty-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.qty-btn {
+    background: linear-gradient(135deg, #4e2792, #0ea5a4);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.cart-actions {
+    margin-left: auto;
+    text-align: right;
+}
+
+.subtotal {
+    font-size: 20px;
+    font-weight: 800;
+}
+
+/* ================= PAYMENT ================= */
+.cart-total {
+    margin-top: 30px;
+    text-align: right;
+}
+
+.payment-box {
+    margin-top: 15px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border-radius: 14px;
+    border: 2px solid #e5e7eb;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.payment-option input {
+    display: none;
+}
+
+.payment-circle {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 3px solid #0ea5a4;
+    position: relative;
+}
+
+.payment-option input:checked + .payment-circle::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #0ea5a4;
+}
+
+/* ================= BUTTON ================= */
+.btn-buy {
+    margin-top: 20px;
+    padding: 12px 26px;
+    font-size: 16px;
+    font-weight: 800;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #4e2792, #0ea5a4);
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* ================= CARD MODAL ================= */
+.card-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.card-popup {
+    background: #ffffff;
+    width: 380px;
+    padding: 26px;
+    border-radius: 18px;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.card-field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 14px;
+}
+
+.card-field input {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+.card-row {
+    display: flex;
+    gap: 12px;
+}
+</style>
+
+<h2 class="page-title">YOUR CART</h2>
+
+{% if items %}
+<div class="cart-container">
+
+    {% for it in items %}
+    <div class="cart-item">
+        <img src="{{ it.product.image.url }}" class="cart-img">
+
+        <div>
+            <h3>{{ it.product.name }}</h3>
+            <div class="qty-box">
+                <a href="{% url 'shop:update_cart_qty' it.product.pk 'minus' %}" class="qty-btn">−</a>
+                <span>{{ it.quantity }}</span>
+                <a href="{% url 'shop:update_cart_qty' it.product.pk 'plus' %}" class="qty-btn">+</a>
+            </div>
+        </div>
+
+        <div class="cart-actions">
+            <p class="subtotal">₹{{ it.subtotal }}</p>
+        </div>
+    </div>
+    {% endfor %}
+
+    <form method="post" action="{% url 'shop:checkout' %}" id="checkoutForm">
+        {% csrf_token %}
+
+        <div class="cart-total">
+            <h3>Total: ₹{{ total }}</h3>
+
+            <div class="payment-box">
+                <label class="payment-option">
+                    <input type="radio" name="payment_method" value="cash" checked>
+                    <div class="payment-circle"></div>
+                    <span>Cash on Delivery</span>
+                </label>
+
+                <label class="payment-option">
+                    <input type="radio" name="payment_method" value="card">
+                    <div class="payment-circle"></div>
+                    <span>Card Payment</span>
+                </label>
+            </div>
+
+            <input type="hidden" name="card_paid" id="cardPaid" value="0">
+
+            <button type="button" class="btn-buy" onclick="handlePayment()">
+                🛒 Purchase
+            </button>
+        </div>
+    </form>
+</div>
+
+<!-- ================= CARD POPUP ================= -->
+<div id="cardModal" class="card-overlay">
+    <div class="card-popup">
+        <button class="close-btn" onclick="closeCardModal()">✖</button>
+
+        <h3>Card Payment</h3>
+
+        <div class="card-field">
+            <input type="text" id="cardNo" placeholder="Card Number">
+        </div>
+
+        <div class="card-field">
+            <input type="text" id="cardName" placeholder="Card Holder Name">
+        </div>
+
+        <div class="card-row">
+            <div class="card-field">
+                <input type="text" id="cardExpiry" placeholder="MM/YY">
+            </div>
+            <div class="card-field">
+                <input type="password" id="cardCVV" placeholder="CVV">
+            </div>
+        </div>
+
+        <button class="btn-buy" onclick="submitPayment()">Pay Now</button>
+    </div>
+</div>
+
+<script>
+function handlePayment() {
+    const cardSelected = document.querySelector(
+        'input[name="payment_method"][value="card"]'
+    ).checked;
+
+    if (cardSelected) {
+        document.getElementById("cardModal").style.display = "flex";
+    } else {
+        document.getElementById("checkoutForm").submit();
+    }
+}
+
+function closeCardModal() {
+    document.getElementById("cardModal").style.display = "none";
+}
+
+function submitPayment() {
+    document.getElementById("cardPaid").value = "1";
+    closeCardModal();
+    document.getElementById("checkoutForm").submit();
+}
+</script>
+
+{% else %}
+<p style="text-align:center;">Your cart is empty.</p>
+{% endif %}
+
+{% endblock %}

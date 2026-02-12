@@ -1,0 +1,167 @@
+{% extends "shop/base.html" %}
+{% block content %}
+
+<style>
+/* ================= ORDER SUCCESS (MY SHOP STYLE) ================= */
+
+.success-box {
+    max-width: 680px;
+    margin: 50px auto;
+    background: #ffffff;
+    padding: 40px 35px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.12);
+}
+
+/* ICON */
+.success-icon {
+    font-size: 70px;
+    margin-bottom: 10px;
+}
+
+/* TITLE */
+.success-title {
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: 2px;
+
+    background: linear-gradient(135deg, #4e2792, #0ea5a4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow:
+        0 4px 12px rgba(78,39,146,0.35),
+        0 2px 6px rgba(14,165,164,0.25);
+
+    margin-top: 10px;
+}
+
+/* MAIN TEXT */
+.success-text {
+    margin: 14px 0;
+    font-size: 19px;
+    font-weight: 600;
+    color: #334155;
+}
+
+/* INFO */
+.success-info {
+    font-size: 16px;
+    margin-top: 10px;
+    color: #475569;
+}
+
+/* BUTTON ROW */
+.btn-row {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+}
+
+/* PRIMARY BUTTON */
+.btn-green {
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #ffffff;
+    text-decoration: none;
+
+    background: linear-gradient(135deg, #4e2792, #0ea5a4);
+    border-radius: 14px;
+
+    box-shadow: 0 6px 22px rgba(0,0,0,0.18);
+    transition: all 0.3s ease;
+}
+
+.btn-green:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 32px rgba(14,165,164,0.45);
+}
+
+/* SECONDARY BUTTON */
+.btn-outline {
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: 800;
+    text-decoration: none;
+
+    border: 2px solid #0ea5a4;
+    color: #0ea5a4;
+    background: #ffffff;
+    border-radius: 14px;
+
+    transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+    background: #e6fffa;
+    transform: scale(1.08);
+}
+/* ================= ORDER SUCCESS : DARK MODE ================= */
+
+body.dark-mode .success-box {
+    background: #020617;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.6);
+}
+
+/* Main text */
+body.dark-mode .success-text {
+    color: #e5e7eb;
+}
+
+/* Info text */
+body.dark-mode .success-info {
+    color: #cbd5e1;
+}
+
+/* Secondary button (outline) */
+body.dark-mode .btn-outline {
+    background: transparent;
+    color: #ffffff;
+    border-color: #0ea5a4;
+}
+
+body.dark-mode .btn-outline:hover {
+    background: rgba(14,165,164,0.15);
+}
+
+/* Emoji glow */
+body.dark-mode .success-icon {
+    filter: drop-shadow(0 0 12px rgba(14,165,164,0.6));
+}
+
+</style>
+
+<div class="success-box">
+
+    <div class="success-icon">🎉</div>
+
+    <div class="success-title">ORDER PLACED SUCCESSFULLY!</div>
+
+    <p class="success-text">
+        Thank you for shopping with <strong>MY SHOP</strong> ❤️
+    </p>
+
+    <p class="success-info">
+        {% comment %} <strong>Order ID:</strong> {{ order.public_order_id }} {% endcomment %}
+    </p>
+
+    <p class="success-info">
+        <strong>Delivery Date:</strong> {{ delivery_date }}
+    </p>
+
+    <div class="btn-row">
+        <a href="{% url 'shop:track_order' order_id %}" class="btn-green">
+            Track Order
+        </a>
+
+        <a href="/" class="btn-outline">
+            Continue Shopping
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

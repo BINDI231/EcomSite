@@ -1,0 +1,82 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+
+<style>
+/* ================= SEARCH RESULTS (MY SHOP STYLE) ================= */
+
+/* PAGE TITLE */
+.search-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.search-title h2 {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 2px;
+
+    background: linear-gradient(135deg, #4e2792, #0ea5a4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow:
+        0 4px 12px rgba(78,39,146,0.35),
+        0 2px 6px rgba(14,165,164,0.25);
+}
+
+/* SEARCH QUERY TEXT */
+.search-title span {
+    font-size: 18px;
+    font-weight: 600;
+    color: #475569;
+}
+
+/* PRICE */
+.search-price {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0ea5a4;
+    margin-top: 8px;
+}
+
+/* EMPTY RESULT */
+.no-results {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: #64748b;
+    margin-top: 40px;
+}
+</style>
+
+<!-- ===== PAGE TITLE ===== -->
+<div class="search-title">
+    <h2>SEARCH RESULTS</h2>
+    <span>for “{{ query }}”</span>
+</div>
+
+{% if products %}
+<div class="grid">
+  {% for p in products %}
+    <div class="card">
+      <img src="{{ p.image.url }}" alt="{{ p.name }}">
+
+      <h3>
+        <a href="{% url 'shop:product' p.pk %}">
+            {{ p.name }}
+        </a>
+      </h3>
+
+      <p class="search-price">
+          ₹{{ p.promo_price }}
+      </p>
+    </div>
+  {% endfor %}
+</div>
+{% else %}
+    <p class="no-results">
+        No products found for “{{ query }}”
+    </p>
+{% endif %}
+
+{% endblock %}

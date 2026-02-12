@@ -1,0 +1,187 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+
+<style>
+/* ================= LOGIN PAGE (MY SHOP STYLE) ================= */
+
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 60px;
+    padding: 0 20px;
+}
+
+/* CARD */
+.auth-card {
+    width: 420px;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.12);
+    text-align: center;
+}
+
+/* TITLE */
+.auth-card h2 {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+
+    background: linear-gradient(135deg, #4e2792, #0ea5a4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow:
+        0 4px 12px rgba(78,39,146,0.35),
+        0 2px 6px rgba(14,165,164,0.25);
+}
+
+/* INPUTS */
+.auth-input {
+    width: calc(100% - 10px); 
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    border: 2px solid #e5e7eb;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.auth-input:focus {
+    border-color: #0ea5a4;
+    box-shadow: 0 0 0 4px rgba(14,165,164,0.25);
+}
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+/* LOGIN BUTTON */
+.btn-primary {
+    width: calc(100% - 10px);
+    margin: 10px auto 0;
+    padding: 14px 0;
+    
+    font-size: 16px;
+    font-weight: 800;
+    color: #ffffff;
+
+    background: linear-gradient(135deg, #4e2792, #0ea5a4);
+    border: none;
+    border-radius: 14px;
+
+    cursor: pointer;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.18);
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 32px rgba(14,165,164,0.45);
+}
+
+/* REGISTER TEXT */
+.register-text {
+    margin-top: 20px;
+    font-size: 15px;
+    color: #475569;
+}
+
+/* REGISTER LINK */
+.register-link {
+    color: #0ea5a4;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.register-link:hover {
+    text-decoration: underline;
+}
+/* ================= DARK MODE (LOGIN PAGE) ================= */
+
+/* Page background handled by base dark mode */
+
+/* Card */
+body.dark-mode .auth-card {
+    background: #020617;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.6);
+    border: 1px solid #1e293b;
+}
+
+/* Title glow stays premium */
+body.dark-mode .auth-card h2 {
+    text-shadow:
+        0 6px 18px rgba(14,165,164,0.45),
+        0 4px 14px rgba(78,39,146,0.4);
+}
+
+/* Inputs */
+body.dark-mode .auth-input {
+    background: #020617;
+    color: #e5e7eb;
+    border: 2px solid #334155;
+}
+
+body.dark-mode .auth-input::placeholder {
+    color: #94a3b8;
+}
+
+body.dark-mode .auth-input:focus {
+    border-color: #0ea5a4;
+    box-shadow: 0 0 0 4px rgba(14,165,164,0.35);
+}
+
+/* Register text */
+body.dark-mode .register-text {
+    color: #cbd5e1;
+}
+
+/* Register link */
+body.dark-mode .register-link {
+    color: #38bdf8;
+}
+
+body.dark-mode .register-link:hover {
+    color: #22d3ee;
+}
+
+</style>
+
+<div class="auth-container">
+    <div class="auth-card">
+
+        <h2>LOGIN</h2>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <input name="username"
+                   placeholder="Username"
+                   class="auth-input">
+
+            <input name="password"
+                   placeholder="Password"
+                   type="password"
+                   class="auth-input">
+
+            <button class="btn-primary" type="submit">
+                Login
+            </button>
+        </form>
+
+        <p class="register-text">
+            Don’t have an account?
+            <a href="/accounts/register/" class="register-link">
+                Register here
+            </a>
+        </p>
+
+    </div>
+</div>
+
+{% endblock %}

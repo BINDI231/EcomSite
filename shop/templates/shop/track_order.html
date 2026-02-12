@@ -1,0 +1,283 @@
+{% extends "shop/base.html" %}
+{% block content %}
+
+<style>
+/* ================= TRACK ORDER (MY SHOP STYLE) ================= */
+
+.track-container {
+    max-width: 880px;
+    margin: 50px auto;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.12);
+}
+
+/* TITLE */
+.track-title {
+    font-size: 34px;
+    font-weight: 900;
+    text-align: center;
+    letter-spacing: 2px;
+
+    background: linear-gradient(135deg, #4e2792, #0ea5a4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow:
+        0 4px 12px rgba(78,39,146,0.35),
+        0 2px 6px rgba(14,165,164,0.25);
+
+    margin-bottom: 25px;
+}
+
+/* ORDER INFO */
+.order-info-box {
+    margin-top: 20px;
+    padding: 22px;
+    border-radius: 14px;
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+}
+
+.order-info-item {
+    font-size: 15px;
+    margin-bottom: 8px;
+    color: #334155;
+}
+
+/* TIMELINE */
+.timeline {
+    margin-top: 35px;
+    padding-left: 30px;
+    border-left: 4px solid #e5e7eb;
+}
+
+/* STEP */
+.step {
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.step::before {
+    content: "";
+    position: absolute;
+    left: -40px;
+    top: 6px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 3px solid #cbd5e1;
+    background: #ffffff;
+}
+
+/* ACTIVE STEP */
+.step.active::before {
+    background: linear-gradient(135deg, #4e2792, #0ea5a4);
+    border-color: #0ea5a4;
+}
+
+/* STEP TEXT */
+.step-text {
+    font-size: 22px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+/* STEP DESC */
+.step-desc {
+    font-size: 14px;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+/* DELIVERY INFO */
+.delivery-box {
+    margin-top: 30px;
+    padding: 18px;
+    background: #ecfeff;
+    border-left: 5px solid #0ea5a4;
+    border-radius: 12px;
+    font-size: 15px;
+    color: #0f172a;
+}
+
+/* BUTTON */
+.btn-center {
+    text-align: center;
+    margin-top: 35px;
+}
+
+.btn-green {
+    padding: 14px 30px;
+    font-size: 16px;
+    font-weight: 800;
+    color: white;
+    text-decoration: none;
+
+    background: linear-gradient(135deg, #4e2792, #0ea5a4);
+    border-radius: 14px;
+
+    box-shadow: 0 6px 22px rgba(0,0,0,0.18);
+    transition: all 0.3s ease;
+}
+
+.btn-green:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 32px rgba(14,165,164,0.45);
+}
+/* ================= DARK MODE – TRACK ORDER ================= */
+
+body.dark-mode .track-container {
+    background: #020617;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.8);
+}
+
+/* TITLE */
+body.dark-mode .track-title {
+    text-shadow:
+        0 6px 18px rgba(14,165,164,0.6),
+        0 4px 14px rgba(78,39,146,0.5);
+}
+
+/* ORDER INFO BOX */
+body.dark-mode .order-info-box {
+    background: #020617;
+    border: 1px solid #334155;
+}
+
+body.dark-mode .order-info-item {
+    color: #e5e7eb;
+}
+
+/* TIMELINE LINE */
+body.dark-mode .timeline {
+    border-left-color: #334155;
+}
+
+/* STEP CIRCLE */
+body.dark-mode .step::before {
+    background: #020617;
+    border-color: #475569;
+}
+
+/* ACTIVE STEP CIRCLE */
+body.dark-mode .step.active::before {
+    background: linear-gradient(135deg, #4e2792, #0ea5a4);
+    border-color: #0ea5a4;
+}
+
+/* STEP TEXT */
+body.dark-mode .step-text {
+    color: #ffffff;
+}
+
+/* STEP DESCRIPTION */
+body.dark-mode .step-desc {
+    color: #cbd5e1;
+}
+
+/* DELIVERY INFO BOX */
+body.dark-mode .delivery-box {
+    background: #020617;
+    border-left-color: #0ea5a4;
+    color: #e5e7eb;
+}
+
+/* BUTTON SHADOW IMPROVEMENT */
+body.dark-mode .btn-green {
+    box-shadow: 0 10px 30px rgba(14,165,164,0.45);
+}
+.badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    color: white;
+}
+.badge-paid { background: #22c55e; }
+.badge-cod { background: #f59e0b; }
+
+
+</style>
+
+<div class="track-container">
+
+    <!-- TITLE -->
+    <div class="track-title">TRACK YOUR ORDER</div>
+
+    <!-- ORDER INFO -->
+    <div class="order-info-box">
+        <div class="order-info-item">
+            <strong>Order ID:</strong> {{ order.public_order_id }}
+        </div>
+
+        <div class="order-info-item">
+            <strong>Name:</strong>
+            {% if order.user.get_full_name %}
+                {{ order.user.get_full_name }}
+            {% else %}
+                {{ order.user.username }}
+            {% endif %}
+        </div>
+        <div class="order-info-item">
+    <strong>Payment:</strong>
+    {% if order.paid %}
+        <span class="badge badge-paid">PAID</span>
+    {% else %}
+        <span class="badge badge-cod">COD</span>
+    {% endif %}
+</div>
+
+
+        <div class="order-info-item">
+            <strong>Current Status:</strong> {{ order.get_status_display }}
+        </div>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="timeline">
+
+        <div class="step {% if order.status in status_list.placed %}active{% endif %}">
+            <div class="step-text">🟢 Order Placed</div>
+            <div class="step-desc">Your order has been successfully placed.</div>
+        </div>
+
+        <div class="step {% if order.status in status_list.packed %}active{% endif %}">
+            <div class="step-text">📦 Packed</div>
+            <div class="step-desc">Your items are packed and ready to ship.</div>
+        </div>
+
+        <div class="step {% if order.status in status_list.shipped %}active{% endif %}">
+            <div class="step-text">🚚 Shipped</div>
+            <div class="step-desc">Your package is on the move.</div>
+        </div>
+
+        <div class="step {% if order.status in status_list.out_for_delivery %}active{% endif %}">
+            <div class="step-text">🛵 Out For Delivery</div>
+            <div class="step-desc">The delivery partner is heading towards you.</div>
+        </div>
+
+        <div class="step {% if order.status == 'delivered' %}active{% endif %}">
+            <div class="step-text">✔ Delivered</div>
+            <div class="step-desc">Your order has been delivered.</div>
+        </div>
+
+    </div>
+
+    <!-- DELIVERY PARTNER -->
+    {% if order.delivery_agent %}
+    <div class="delivery-box">
+        <strong>Delivery Partner:</strong> {{ order.delivery_agent }}<br>
+        <strong>Phone:</strong> {{ order.delivery_phone }}
+    </div>
+    {% endif %}
+
+    <!-- BUTTON -->
+    <div class="btn-center">
+        <a href="/" class="btn-green">Continue Shopping</a>
+    </div>
+
+</div>
+
+{% endblock %}

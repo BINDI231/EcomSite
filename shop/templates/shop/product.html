@@ -1,0 +1,194 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+
+<style>
+/* ================= PRODUCT DETAIL PAGE ================= */
+
+.product-detail {
+    display: flex;
+    gap: 40px;
+    background: #ffffff;
+    padding: 35px;
+    margin: 45px auto;
+    max-width: 1000px;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+/* PRODUCT IMAGE */
+.product-detail img {
+    width: 420px;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.18);
+}
+
+/* RIGHT CONTENT */
+.product-detail > div {
+    display: flex;
+    flex-direction: column;
+}
+
+/* PRODUCT NAME (MY SHOP STYLE) */
+.product-detail h2 {
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: 2px;
+
+    background: linear-gradient(135deg, #4e2792, #0ea5a4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow:
+        0 4px 12px rgba(78,39,146,0.35),
+        0 2px 6px rgba(14,165,164,0.25);
+
+    margin-bottom: 14px;
+}
+
+/* DESCRIPTION */
+.product-detail p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #475569;
+    margin-bottom: 14px;
+    max-width: 520px;
+}
+
+/* PRICE */
+.product-detail .price {
+    font-size: 30px;
+    font-weight: 900;
+    margin: 10px 0 14px;
+
+    background: linear-gradient(135deg, #4e2792, #0ea5a4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* PROMO / OFFER TEXT */
+.product-detail .small {
+    font-size: 14px;
+    font-weight: 600;
+    color: #ef4444;
+    background: #fee2e2;
+    padding: 8px 14px;
+    border-radius: 10px;
+    width: fit-content;
+    margin-bottom: 22px;
+}
+
+/* ADD TO CART BUTTON (MY SHOP STYLE) */
+.product-detail .btn {
+    margin-top: auto;
+    padding: 14px 30px;
+
+    background: linear-gradient(135deg, #4e2792, #0ea5a4);
+    color: white;
+    border-radius: 14px;
+    text-decoration: none;
+
+    font-size: 18px;
+    font-weight: 800;
+
+    width: fit-content;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.18);
+    transition: all 0.3s ease;
+}
+
+.product-detail .btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 10px 30px rgba(14,165,164,0.45);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .product-detail {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 25px;
+    }
+
+    .product-detail img {
+        width: 100%;
+        height: 320px;
+    }
+
+    .product-detail p {
+        max-width: 100%;
+    }
+
+    .product-detail .btn {
+        align-self: center;
+    }
+}
+/* ================= DARK MODE SUPPORT (PRODUCT DETAIL) ================= */
+body.dark-mode .product-detail {
+    background: #020617;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+}
+
+/* Product description text */
+body.dark-mode .product-detail p {
+    color: #e5e7eb;
+}
+
+/* PRICE → WHITE IN DARK MODE */
+body.dark-mode .product-detail .price {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background: none;
+    text-shadow: none;
+}
+
+/* NO OFFER / PROMO TEXT */
+body.dark-mode .product-detail .small {
+    background: #1e293b;
+    color: #fca5a5;
+    border: 1px solid #334155;
+}
+
+/* PRODUCT NAME (KEEP GRADIENT BUT SOFTER GLOW) */
+body.dark-mode .product-detail h2 {
+    text-shadow:
+        0 6px 18px rgba(14,165,164,0.5),
+        0 4px 12px rgba(78,39,146,0.4);
+}
+
+/* IMAGE SHADOW FIX */
+body.dark-mode .product-detail img {
+    box-shadow: 0 10px 28px rgba(0,0,0,0.9);
+}
+
+
+</style>
+
+<div class="product-detail">
+
+    <img src="{{ p.image.url }}" alt="{{ p.name }}">
+
+    <div>
+        <h2>{{ p.name }}</h2>
+
+        <p>{{ p.description }}</p>
+
+        <p class="price">₹{{ p.promo_price }}</p>
+
+        {% if p.promocode and p.promocode.active %}
+            <p class="small">
+                Promo: {{ p.promocode.code }} — {{ p.promocode.discount_percent }}% OFF
+            </p>
+        {% else %}
+            <p class="small">No offers available</p>
+        {% endif %}
+
+        <a class="btn" href="{% url 'shop:add_to_cart' p.pk %}">
+            🛒 Add to Cart
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

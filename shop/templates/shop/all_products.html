@@ -1,0 +1,194 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+
+<!-- ===== INLINE CSS (MY SHOP STYLE) ===== -->
+<style>
+/* PAGE TITLE */
+.page-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+/* ================= PRODUCT NAME ================= */
+.card h3 a {
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    background: linear-gradient(135deg, #4e2792, #0ea5a4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    transition: all 0.3s ease;
+}
+
+.card h3 a:hover {
+    letter-spacing: 2px;
+    text-shadow:
+        0 4px 12px rgba(78,39,146,0.35),
+        0 2px 6px rgba(14,165,164,0.25);
+}
+
+
+
+.page-title h2 {
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: 4px;
+
+    background: linear-gradient(135deg, #4e2792, #0ea5a4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow:
+        0 4px 12px rgba(78,39,146,0.35),
+        0 2px 6px rgba(14,165,164,0.25);
+}
+
+/* ADD TO CART BUTTON */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 10px;
+    padding: 10px 18px;
+
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+
+    background: linear-gradient(135deg, #4e2792, #0ea5a4);
+    border-radius: 10px;
+    text-decoration: none;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: scale(1.07);
+    box-shadow: 0 8px 22px rgba(14,165,164,0.45);
+}
+
+/* PAGINATION */
+.pagination a {
+    background: linear-gradient(135deg, #4e2792, #0ea5a4);
+}
+
+.pagination a:hover {
+    transform: scale(1.08);
+}
+/* ================= DARK MODE (ALL PRODUCTS) ================= */
+
+/* Page background handled globally */
+
+/* Card background */
+body.dark-mode .card {
+    background: #020617;
+    border: 1px solid #1e293b;
+}
+
+/* Product name link */
+body.dark-mode .card h3 a {
+    background: linear-gradient(135deg, #38bdf8, #22d3ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Price text */
+body.dark-mode .home-price,
+body.dark-mode .new-price {
+    color: #ffffff !important;
+}
+
+/* Old price */
+body.dark-mode .old-price {
+    color: #94a3b8 !important;
+}
+
+/* No offer text */
+body.dark-mode .no-offer {
+    color: #cbd5e1;
+}
+
+/* Promo badge */
+body.dark-mode .promo-badge {
+    background: #7f1d1d;
+    color: #fecaca;
+}
+
+/* Pagination */
+body.dark-mode .pagination a {
+    background: linear-gradient(135deg, #38bdf8, #22d3ee);
+}
+
+body.dark-mode .current-page {
+    background: #1e293b;
+    color: #ffffff;
+}
+
+/* Add to Cart button glow */
+body.dark-mode .btn {
+    box-shadow: 0 10px 28px rgba(34,211,238,0.5);
+}
+
+</style>
+
+<!-- ===== PAGE TITLE ===== -->
+<div class="page-title">
+    <h2>ALL PRODUCTS</h2>
+</div>
+
+<!-- ===== PRODUCT GRID ===== -->
+<div class="grid">
+    {% for p in products %}
+        <div class="card">
+            <img src="{{ p.image.url }}" alt="{{ p.name }}">
+
+            <h3>
+                <a href="{% url 'shop:product' p.pk %}">
+                    {{ p.name }}
+                </a>
+            </h3>
+
+            {% if p.promocode and p.promocode.is_valid_now %}
+                <p class="promo-badge">{{ p.promocode.discount_percent }}% OFF</p>
+                <p class="home-price">
+                    <span class="old-price">₹{{ p.price }}</span>
+                    <span class="new-price">₹{{ p.promo_price }}</span>
+                </p>
+            {% else %}
+                <p class="home-price">
+                    <span class="new-price">₹{{ p.price }}</span>
+                </p>
+                <p class="no-offer">No offers available</p>
+            {% endif %}
+
+            <a class="btn" href="{% url 'shop:add_to_cart' p.pk %}">
+                Add to Cart
+            </a>
+        </div>
+    {% endfor %}
+</div>
+
+<!-- ===== PAGINATION ===== -->
+<div class="pagination">
+    {% if products.has_previous %}
+        <a href="?page={{ products.previous_page_number }}">Prev</a>
+    {% endif %}
+
+    {% for num in products.paginator.page_range %}
+        {% if num == products.number %}
+            <span class="current-page">{{ num }}</span>
+        {% else %}
+            <a href="?page={{ num }}">{{ num }}</a>
+        {% endif %}
+    {% endfor %}
+
+    {% if products.has_next %}
+        <a href="?page={{ products.next_page_number }}">Next</a>
+    {% endif %}
+</div>
+
+{% endblock %}
